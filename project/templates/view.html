@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 30px;
+            grid-column: 1 / -1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-size: 2.5em;
+        }
+        .product-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            height: 300px;
+            transition: all 0.4s ease;
+            animation: float 3s ease-in-out infinite, colorShift 5s ease-in-out infinite;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+        }
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.08) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-color: #ff6b6b;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes colorShift {
+            0%, 100% { border-color: transparent; }
+            25% { border-color: #4ecdc4; }
+            50% { border-color: #45b7d1; }
+            75% { border-color: #f9ca24; }
+        }
+        .product-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .product-name {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 10px;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .product-id {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        .product-price {
+            font-size: 22px;
+            background: linear-gradient(45deg, #ff4757, #ff3838);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .add-to-cart {
+            background: linear-gradient(45deg, #ff6b6b, #ffa726, #42a5f5);
+            background-size: 300% 300%;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            align-self: stretch;
+            margin-top: auto;
+            animation: buttonGlow 2s ease-in-out infinite alternate;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        .add-to-cart:hover {
+            background-position: right center;
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.6);
+        }
+        .buttons {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+            margin-top: auto;
+        }
+        .edit-btn {
+            background: linear-gradient(45deg, #4ecdc4, #45b7d1, #f9ca24);
+            background-size: 300% 300%;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            animation: buttonGlow 2s ease-in-out infinite alternate-reverse;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+            display: inline-block;
+            text-align: center;
+            min-width: 80px;
+        }
+        .edit-btn:hover {
+            background-position: right center;
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.6);
+            color: white;
+        }
+        @keyframes buttonGlow {
+            from { box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4); }
+            to { box-shadow: 0 4px 25px rgba(255, 107, 107, 0.8); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Product Catalog</h1>
+        {% for i in product %}
+        <div class="product-card">
+            <div class="product-info">
+                <div class="product-name">{{ i.p_name }}</div>
+                <div class="product-id">Product ID: {{ i.p_id }}</div>
+                <div class="product-price">${{ i.p_price }}</div>
+            </div>
+            <div class="buttons">
+                <button class="add-to-cart">Add to Cart</button>
+                <a href="/edit?p_id={{ i.p_id }}" class="edit-btn">Edit</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
